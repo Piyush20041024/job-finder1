@@ -1,0 +1,106 @@
+/* ------------------------------
+   Job List Layout
+------------------------------ */
+
+/* Container for all job cards */
+.job-list {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr); /* Show 4 job cards in a row */
+  gap: 20px; /* Space between cards */
+  padding: 30px;
+  max-width: 1400px; /* Prevents stretching on very large screens */
+  margin: 0 auto; /* Centers the grid */
+}
+
+/* ------------------------------
+   Job Card Styling
+------------------------------ */
+
+/* Each job card box */
+.job-card {
+  background: #f8f9fc; /* Light background color */
+  padding: 20px;
+  border-radius: 12px; /* Smooth rounded corners */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Soft shadow */
+  transition: transform 0.25s ease, box-shadow 0.25s ease; /* Smooth hover animation */
+  cursor: pointer;
+  font-weight: bold;
+  text-align: left; /* Aligns text inside the card */
+}
+
+/* Hover effect for job card */
+.job-card:hover {
+  transform: translateY(-6px); /* Slight floating effect */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.15); /* Stronger shadow on hover */
+  background: #eef5ff; /* Subtle highlight on hover */
+}
+
+/* Job Title inside card */
+.job-card h3 {
+  font-size: 1.2rem;
+  margin-bottom: 8px;
+  color: #333; /* Dark gray for readability */
+}
+
+/* Job Details (Company, Location, etc.) */
+.job-card p {
+  font-size: 0.95rem;
+  margin: 4px 0;
+  color: #555; /* Medium gray text */
+  font-weight: 500;
+}
+
+/* ------------------------------
+   Responsive Layout
+------------------------------ */
+
+/* For tablets/medium screens */
+@media (max-width: 1200px) {
+  .job-list {
+    grid-template-columns: repeat(3, 1fr); /* 3 cards per row */
+  }
+}
+
+/* For small tablets */
+@media (max-width: 900px) {
+  .job-list {
+    grid-template-columns: repeat(2, 1fr); /* 2 cards per row */
+  }
+}
+
+/* For mobile screens */
+@media (max-width: 600px) {
+  .job-list {
+    grid-template-columns: 1fr; /* 1 card per row */
+  }
+}
+
+/* ------------------------------
+   Empty Message Styling
+------------------------------ */
+
+/* When no jobs are found */
+.empty-message {
+  text-align: center; /* Centered message */
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #ff4d6d; /* Eye-catching red/pink */
+  margin-top: 20px;
+  animation: fadeBounce 1.5s ease-in-out infinite; /* Attractive bounce animation */
+}
+
+/* Animation for "No jobs found" message */
+@keyframes fadeBounce {
+  0% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+}

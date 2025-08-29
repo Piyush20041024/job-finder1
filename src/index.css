@@ -1,0 +1,172 @@
+/* ------------------------------
+   Global Styles & Reset
+------------------------------ */
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark; /* Support for light & dark mode */
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  display: flex;
+  place-items: center;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+
+  /* Neon animated background */
+  background: linear-gradient(-45deg, #0f0c29, #302b63, #24243e, #1a1a2e);
+  background-size: 400% 400%;
+  animation: gradientBG 12s ease infinite;
+  color: #fff;
+}
+
+/* Link styles */
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+/* Headings */
+h1 {
+  font-size: 3.2em;
+  line-height: 1.1;
+}
+
+/* Buttons (default style) */
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* ------------------------------
+   Light Mode (media query)
+------------------------------ */
+@media (prefers-color-scheme: light) {
+  :root {
+    color: #213547;
+    background-color: #ffffff;
+  }
+  a:hover {
+    color: #747bff;
+  }
+  button {
+    background-color: #f9f9f9;
+  }
+}
+
+/* ------------------------------
+   Animations
+------------------------------ */
+@keyframes gradientBG {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ------------------------------
+   Special Effects
+------------------------------ */
+.neon-text {
+  color: #fff;
+  text-shadow:
+    0 0 5px #00f,
+    0 0 10px #00f,
+    0 0 20px #0ff,
+    0 0 40px #0ff;
+}
+
+/* ------------------------------
+   Search Bar
+------------------------------ */
+.search-bar {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.search-bar input {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 25px;
+  outline: none;
+  width: 250px;
+  font-size: 16px;
+  transition: all 0.3s ease;
+}
+.search-bar input:focus {
+  box-shadow: 0 0 10px #0ff, 0 0 20px #00f;
+}
+
+.search-bar button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 25px;
+  background: #0ff;
+  color: #111;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.search-bar button:hover {
+  background: #00f;
+  color: #fff;
+  box-shadow: 0 0 10px #0ff, 0 0 20px #00f;
+}
+
+/* ------------------------------
+   Job Card
+------------------------------ */
+.job-card {
+  background: rgba(255, 255, 255, 0.05);
+  margin: 15px auto;
+  padding: 20px;
+  border-radius: 15px;
+  width: 80%;
+  max-width: 600px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.job-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 15px #0ff, 0 0 30px #00f;
+}
+
+.job-card h5 {
+  margin: 0 0 5px;
+  color: #0ff;
+}
+
+.job-card p {
+  margin: 0;
+  color: #ccc;
+}

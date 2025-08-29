@@ -1,0 +1,136 @@
+/* =============================
+   Job Cards Layout (Container)
+   ============================= */
+.job-cards-container {
+  display: grid; /* Use CSS Grid for responsive layout */
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Adjusts automatically based on screen size */
+  gap: 1.5rem; /* Space between cards */
+  margin-top: 2rem;
+  padding: 0 1rem;
+}
+
+/* =============================
+   Single Job Card Styling
+   ============================= */
+.job-card {
+  background: #6384a0; /* Light pastel blue background */
+  border-radius: 12px; /* Rounded corners */
+  padding: 1.4rem; /* Inner spacing */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Soft shadow for depth */
+  transition: transform 0.2s ease, box-shadow 0.2s ease; /* Smooth hover animation */
+  border: 1px solid #e0e0e0; /* Light border */
+  font-weight: bold; /* Make all text inside bold */
+}
+
+/* Hover effect for job card */
+.job-card:hover {
+  transform: translateY(-6px); /* Slight lift on hover */
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12); /* Stronger shadow */
+  background: #eaf4ff; /* Lighter pastel shade on hover */
+}
+
+/* =============================
+   Job Title (inside card)
+   ============================= */
+.job-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.6rem;
+  color: #222; /* Dark text */
+  font-weight: bold;
+}
+
+/* =============================
+   Company Name Styling
+   ============================= */
+.job-card p.company {
+  font-weight: bold;
+  color: #5a4fcf; /* Soft violet for company name */
+  margin-bottom: 0.5rem;
+}
+
+/* =============================
+   Job Details Text
+   ============================= */
+.job-card p {
+  margin: 0.4rem 0;
+  color: #333;
+  font-size: 1rem;
+  font-weight: bold;
+}
+
+/* =============================
+   Apply Button (inside card)
+   ============================= */
+.job-card button {
+  margin-top: 1rem;
+  padding: 0.6rem 1.2rem;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #5a4fcf, #00bcd4); /* Gradient background */
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  transition: background 0.3s ease, transform 0.2s ease; /* Hover animations */
+}
+
+/* Apply button hover effect */
+.job-card button:hover {
+  background: linear-gradient(135deg, #00bcd4, #5a4fcf); /* Reverse gradient */
+  transform: scale(1.05); /* Slight zoom */
+}
+
+/* =============================
+   Extra Heading Styling
+   ============================= */
+.job-card h2 {
+  color: black;
+}
+
+/* =============================
+   Global Link Styling (Apply Now link)
+   ============================= */
+a {
+  display: inline-block;
+  padding: 10px 20px;
+  margin-top: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  color: #fff;
+  background: linear-gradient(135deg, #00c6ff, #0072ff); /* Attractive gradient */
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 114, 255, 0.3); /* Shadow for depth */
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden; /* Ensures ::after shine effect stays inside */
+}
+
+/* Hover effect for links */
+a:hover {
+  background: linear-gradient(135deg, #0072ff, #00c6ff); /* Gradient swap */
+  transform: translateY(-3px) scale(1.05); /* Lift & zoom */
+  box-shadow: 0 8px 20px rgba(0, 114, 255, 0.6); /* Bigger shadow */
+}
+
+/* Active (clicked) state for links */
+a:active {
+  transform: scale(0.97); /* Slight press down effect */
+}
+
+/* Shine animation effect on hover */
+a::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%; /* Start off-screen */
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.3); /* White shine effect */
+  transition: left 0.4s ease; /* Smooth slide */
+}
+
+/* Slide the shine effect across on hover */
+a:hover::after {
+  left: 100%;
+}
